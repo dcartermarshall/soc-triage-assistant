@@ -1,0 +1,8 @@
+# Never push API keys
+src/config.js
+
+# Mac system files
+.DS_Store
+
+# Editor folders
+.vscode/

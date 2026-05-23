@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOC Alert Triage Assistant</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="logo-mark">🛡</div>
+    <div>
+      <div class="app-title">SOC TRIAGE ASSISTANT</div>
+      <div class="app-subtitle">AI-Powered Alert Intelligence</div>
+    </div>
+  </div>
+  <div class="status-pills">
+    <div class="status-pill pill-live">● LIVE</div>
+    <div class="status-pill pill-model">claude-sonnet-4</div>
+  </div>
+</div>
+
+<div class="summary-cards">
+  <div class="sum-card">
+    <div class="sum-card-label">Critical</div>
+    <div class="sum-card-value text-critical" id="cnt-critical">0</div>
+  </div>
+  <div class="sum-card">
+    <div class="sum-card-label">High</div>
+    <div class="sum-card-value text-high" id="cnt-high">0</div>
+  </div>
+  <div class="sum-card">
+    <div class="sum-card-label">Medium</div>
+    <div class="sum-card-value text-medium" id="cnt-medium">0</div>
+  </div>
+  <div class="sum-card">
+    <div class="sum-card-label">Triaged</div>
+    <div class="sum-card-value text-accent" id="cnt-triaged">0</div>
+  </div>
+</div>
+
+<div class="main-layout">
+  <div class="left-panel">
+    <div class="panel-header">
+      <span class="panel-title">Alert Queue</span>
+      <span class="alert-count-badge" id="alert-count-badge">0 alerts</span>
+    </div>
+    <div class="input-zone">
+      <textarea id="alert-input" placeholder="Paste raw SIEM alert here..."></textarea>
+      <div class="btn-row">
+        <button class="btn-primary" id="triage-btn" onclick="triageAlert()">⚡ Triage Alert</button>
+        <button class="btn-secondary" onclick="loadSample()">Sample</button>
+        <button class="btn-secondary" onclick="clearAll()">Clear</button>
+      </div>
+    </div>
+    <div class="alerts-list" id="alerts-list">
+      <div class="empty-queue">No alerts in queue. Paste a SIEM alert above or click Sample to load a demo.</div>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div class="triage-header">
+      <div class="triage-tabs">
+        <button class="tab-btn active" onclick="switchTab('analysis', this)">Analysis</button>
+        <button class="tab-btn" onclick="switchTab('steps', this)">Inv. Steps</button>
+        <button class="tab-btn" onclick="switchTab('queue', this)">All Alerts</button>
+        <button class="tab-btn" onclick="switchTab('raw', this)">Raw</button>
+      </div>
+      <div id="active-alert-badge">No alert selected</div>
+    </div>
+    <div class="triage-content" id="triage-content">
+      <div class="empty-state">
+        <div class="empty-icon">🔍</div>
+        <p class="empty-title">SOC Triage Assistant</p>
+        <p>Paste any raw SIEM alert and Claude will analyze severity, extract IOCs, map MITRE ATT&CK techniques, and generate investigation playbooks.</p>
+        <button class="btn-demo" onclick="loadSample(); setTimeout(triageAlert, 300);">Load demo alert →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="samples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
